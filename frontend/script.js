@@ -9,7 +9,7 @@ const photoPreview = document.getElementById("photoPreview");
 const response = document.getElementById("response");
 
 
- 
+
 
 
 studentForm.addEventListener("submit", async function (event) {
@@ -67,7 +67,17 @@ studentForm.addEventListener("submit", async function (event) {
                 JSON.stringify(student),
 
         });
-        response.textContent = await res.text();
+        const message = await res.json();
+        const data = message.data;
+
+        if (res.ok) {
+            alert(data)
+            console.log(data)
+        }
+        else {
+            alert(data)
+            console.log(data)
+        }
 
     }
     catch (error) {
@@ -77,4 +87,3 @@ studentForm.addEventListener("submit", async function (event) {
 }
 );
 
- 
